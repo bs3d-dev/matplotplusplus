@@ -37,6 +37,62 @@
       "inherits": "system",
       "binaryDir": "${sourceDir}/build/local",
       "installDir": "$env{HOME}/.local"
+    },
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND": "OFF",
+        "MATPLOTPP_BUILD_EXAMPLES": "OFF",
+        "MATPLOTPP_BUILD_TESTS": "OFF",
+        "MATPLOTPP_BUILD_INSTALLER": "ON",
+        "MATPLOTPP_BUILD_PACKAGE": "OFF",
+        "MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS": "OFF",
+        "MATPLOTPP_WITH_SYSTEM_CIMG": "OFF",
+        "MATPLOTPP_WITH_SYSTEM_NODESOUP": "OFF",
+        "MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP": "OFF",
+        "MATPLOTPP_BUILD_WITH_SANITIZERS": "OFF",
+        "WITH_JPEG": "OFF",
+        "WITH_TIFF": "OFF",
+        "WITH_ZLIB": "OFF",
+        "WITH_LAPACK": "OFF",
+        "WITH_BLAS": "OFF",
+        "WITH_FFTW3": "OFF",
+        "WITH_OPENCV": "OFF",
+        "VCPKG_MANIFEST_MODE": "OFF",
+        "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+      }
+    },
+    {
+      "name": "windows-dev",
+      "displayName": "Development Windows",
+      "description": "Ninja Release build for Windows using vcpkg",
+      "inherits": "windows-base",
+      "binaryDir": "${sourceDir}/build/windows-dev",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Debug Windows",
+      "description": "Ninja Debug build for Windows using vcpkg",
+      "inherits": "windows-base",
+      "binaryDir": "${sourceDir}/build/windows-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "windows-relwithdebinfo",
+      "displayName": "Release with Debug Windows",
+      "description": "Ninja RelWithDebInfo build for Windows using vcpkg",
+      "inherits": "windows-base",
+      "binaryDir": "${sourceDir}/build/windows-relwithdebinfo",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
     }
   ],
   "buildPresets": [
@@ -57,6 +113,21 @@
       "configurePreset": "local",
       "configuration": "Release",
       "jobs": 8
+    },
+    {
+      "name": "windows-dev",
+      "configurePreset": "windows-dev",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-relwithdebinfo",
+      "configurePreset": "windows-relwithdebinfo",
+      "configuration": "RelWithDebInfo"
     }
   ]
 }
